@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.9](https://github.com/Endika/Monete/compare/v2.5.8...v2.5.9) (2026-11-30)
+
+
+### Bug Fixes
+
+* **party:** keep the newest read when an older one lands after it ([652bb49](https://github.com/Endika/Monete/commit/652bb4944e66c02c64603bdba0646316af2178c0))
+
 ## [2.5.8](https://github.com/Endika/Monete/compare/v2.5.7...v2.5.8) (2026-11-30)
 
 
