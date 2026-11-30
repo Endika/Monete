@@ -116,7 +116,11 @@ function HostDashboardInner({ partyId, recents }: HostDashboardProps) {
         .execute({ partyId, ...details, allDay: details.allDay ?? false, pin: editPin })
       await refresh()
       // keep the local "my events" list snapshot in sync with the edited details
-      recentsStore.updateHosted(partyId, { title: details.title, startsAt: details.startsAt })
+      recentsStore.updateHosted(partyId, {
+        title: details.title,
+        startsAt: details.startsAt,
+        allDay: details.allDay ?? false,
+      })
     } catch (err) {
       handleError(err)
       throw err

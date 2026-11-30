@@ -98,6 +98,7 @@ export function PartyProvider({
           recentsStore.refreshEntry(partyId, {
             title: row.snapshot.event.title,
             startsAt: row.snapshot.event.startsAt,
+            allDay: row.snapshot.event.allDay,
           })
         }
         setSnapshot(row && !row.locked ? row.snapshot : null)

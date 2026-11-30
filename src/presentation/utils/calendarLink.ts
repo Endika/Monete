@@ -6,11 +6,13 @@ export interface CalendarEvent {
   allDay?: boolean
 }
 
-const TWO_HOURS_MS = 2 * 60 * 60 * 1000
+import { allDayDate } from '@/shared/utils/eventDateTime'
 
-function toDateStamp(d: Date): string {
-  const p = (n: number) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`
+const TWO_HOURS_MS = 2 * 60 * 60 * 1000
+const DAY_MS = 24 * 60 * 60 * 1000
+
+function toDateStamp(date: string): string {
+  return date.replaceAll('-', '')
 }
 
 export function toCalendarStamp(iso: string): string {
@@ -21,12 +23,12 @@ function resolveEnd(event: CalendarEvent): string {
   return event.endsAt ?? new Date(new Date(event.startsAt).getTime() + TWO_HOURS_MS).toISOString()
 }
 
-/** Start and end stamps; an all-day range is local dates with the end day exclusive. */
+/** Start and end stamps; an all-day range is the party's own dates, the end day exclusive. */
 function eventStamps(event: CalendarEvent): [string, string] {
   if (!event.allDay) return [toCalendarStamp(event.startsAt), toCalendarStamp(resolveEnd(event))]
-  const last = new Date(event.endsAt ?? event.startsAt)
-  const dayAfter = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1)
-  return [toDateStamp(new Date(event.startsAt)), toDateStamp(dayAfter)]
+  const last = allDayDate(event.endsAt ?? event.startsAt)
+  const dayAfter = new Date(Date.parse(last) + DAY_MS).toISOString().slice(0, 10)
+  return [toDateStamp(allDayDate(event.startsAt)), toDateStamp(dayAfter)]
 }
 
 export function buildIcs(event: CalendarEvent): string {

@@ -62,7 +62,7 @@ function CreateForm({
           lat,
           lng,
         })
-        recents.addHosted({ id: result.party.id, title, startsAt })
+        recents.addHosted({ id: result.party.id, title, startsAt, allDay })
         onSuccess(result.party.id, title, startsAt)
       })
     } catch (err) {

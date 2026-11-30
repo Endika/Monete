@@ -2,6 +2,7 @@ export interface HostedEntry {
   id: string
   title: string
   startsAt: string
+  allDay?: boolean
   /** Set by blankLocked, cleared by refreshEntry. Absent (old entries) reads as unlocked. */
   locked?: boolean
 }
@@ -9,6 +10,7 @@ export interface JoinedEntry {
   id: string
   title: string
   startsAt: string
+  allDay?: boolean
   rsvpId?: string
   /** Set by blankLocked, cleared by refreshEntry. Absent (old entries) reads as unlocked. */
   locked?: boolean
@@ -103,7 +105,7 @@ export class RecentsStore {
     this.updateJoined(id, { title: '', startsAt: '', locked: true })
   }
   /** An unlocked read repopulates whichever list has the entry and clears `locked`. */
-  refreshEntry(id: string, patch: { title: string; startsAt: string }): void {
+  refreshEntry(id: string, patch: { title: string; startsAt: string; allDay: boolean }): void {
     this.updateHosted(id, { ...patch, locked: false })
     this.updateJoined(id, { ...patch, locked: false })
   }

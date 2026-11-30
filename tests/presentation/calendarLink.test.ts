@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { inZone, ZONES } from '../helpers/timezone'
 import {
   buildIcs,
   buildGoogleCalendarUrl,
@@ -61,16 +62,29 @@ describe('calendar links', () => {
     )
   })
 
-  it('spans all-day events by local date, ending the day after the last one', () => {
-    const oneDay = allDay(new Date(2026, 0, 31, 10), null)
+  it('spans all-day events by their own dates, ending the day after the last one', () => {
+    const oneDay = allDay(new Date('2026-01-31T00:00:00.000Z'), null)
     expect(lines(buildIcs(oneDay), 'DT')).toEqual([
       'DTSTAMP:' + toCalendarStamp(oneDay.startsAt),
       'DTSTART;VALUE=DATE:20260131',
       'DTEND;VALUE=DATE:20260201',
     ])
-    const newYear = allDay(new Date(2026, 11, 30, 10), new Date(2026, 11, 31, 10))
+    const newYear = allDay(
+      new Date('2026-12-30T00:00:00.000Z'),
+      new Date('2026-12-31T00:00:00.000Z'),
+    )
     expect(buildGoogleCalendarUrl(newYear)).toContain('dates=20261230%2F20270101')
   })
+
+  it.each(ZONES)(
+    'keeps the days of a party saved at local midnight in Tokyo, read in %s',
+    (zone) => {
+      const legacy = inZone('Asia/Tokyo', () => allDay(new Date(2026, 0, 31), null))
+      inZone(zone, () => {
+        expect(lines(buildIcs(legacy), 'DTSTART')).toEqual(['DTSTART;VALUE=DATE:20260131'])
+      })
+    },
+  )
 
   it('builds a wa.me share url', () => {
     expect(whatsAppShareUrl('hello world')).toBe('https://wa.me/?text=hello%20world')
