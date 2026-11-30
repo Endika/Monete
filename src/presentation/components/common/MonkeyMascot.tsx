@@ -302,8 +302,8 @@ export function MonkeyMascot({ className }: { className?: string }) {
           strokeWidth="5.5"
         />
         {/* Nostril scratches */}
-        <path d="M 244,368 C 246,374 249,378" strokeWidth="3" opacity="0.55" />
-        <path d="M 268,368 C 266,374 263,378" strokeWidth="3" opacity="0.55" />
+        <path d="M 244,368 Q 246,374 249,378" strokeWidth="3" opacity="0.55" />
+        <path d="M 268,368 Q 266,374 263,378" strokeWidth="3" opacity="0.55" />
 
         {/* CROOKED GRIN — wide, asymmetric, higher on left than right */}
         <path
@@ -312,7 +312,7 @@ export function MonkeyMascot({ className }: { className?: string }) {
         />
         {/* Teeth divider */}
         <path
-          d="M 198,412 C 222,420 256,424 284,420 C 302,416 316,412"
+          d="M 198,412 C 222,420 256,424 284,420 Q 302,416 316,412"
           strokeWidth="2.5"
           opacity="0.4"
         />
@@ -339,7 +339,7 @@ export function MonkeyMascot({ className }: { className?: string }) {
         {/* Left eye shine */}
         <path d="M 182,232 C 186,228 192,230 192,236" stroke="white" strokeWidth="7" fill="none" />
         <path
-          d="M 208,258 C 212,256 215,259"
+          d="M 208,258 Q 212,256 215,259"
           stroke="white"
           strokeWidth="4.5"
           fill="none"
@@ -366,7 +366,7 @@ export function MonkeyMascot({ className }: { className?: string }) {
           fill="none"
         />
         <path
-          d="M 314,270 C 318,268 320,271"
+          d="M 314,270 Q 318,268 320,271"
           stroke="white"
           strokeWidth="3.5"
           fill="none"
