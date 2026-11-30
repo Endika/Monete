@@ -27,6 +27,11 @@ describe('formatEventStart', () => {
     },
   )
 
+  it('shows an older all-day party saved at midnight in Tokyo on its own day', () => {
+    const legacy = { startsAt: '2026-06-19T15:00:00.000Z', allDay: true }
+    expect(formatEventStart(legacy, 'en-GB')).toMatch(SATURDAY)
+  })
+
   it('formats only the day in the style asked for', () => {
     const event = { startsAt: '2026-06-20T00:00:00.000Z', allDay: true }
     expect(formatEventDate(event, 'en-GB', { dateStyle: 'medium' })).toBe('20 Jun 2026')
