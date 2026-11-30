@@ -24,6 +24,7 @@
     "fromTime": "Hasiera",
     "toTime": "arte",
     "endsAnotherDay": "Beste egun batean amaitzen da?",
+    "endBeforeStart": "Festa ezin da hasi baino lehen amaitu.",
     "endDateLabel": "Amaiera-data"
   },
   "host": {

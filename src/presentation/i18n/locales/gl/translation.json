@@ -24,6 +24,7 @@
     "fromTime": "De",
     "toTime": "a",
     "endsAnotherDay": "¿Remata outro día?",
+    "endBeforeStart": "A festa non pode rematar antes de comezar.",
     "endDateLabel": "Data de remate"
   },
   "host": {

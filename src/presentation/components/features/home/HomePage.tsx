@@ -8,7 +8,7 @@ import { ErrorBanner } from '@/presentation/components/common/ErrorBanner'
 import { MonkeyMascot } from '@/presentation/components/common/MonkeyMascot'
 import { DateTimeFields } from '@/presentation/components/features/event/DateTimeFields'
 import { AddressAutocomplete } from '@/presentation/components/features/event/AddressAutocomplete'
-import { composeEventTimes } from '@/shared/utils/eventDateTime'
+import { composeEventTimes, endsBeforeStart } from '@/shared/utils/eventDateTime'
 import type { DateTimeFields as DateTimeFieldsType } from '@/shared/utils/eventDateTime'
 import { RecentsStore } from '@/infrastructure/persistence/RecentsStore'
 import { useSubmitting } from '@/presentation/hooks/useSubmitting'
@@ -116,7 +116,11 @@ function CreateForm({
             rows={3}
           />
         </label>
-        <Button type="submit" className="mt-2 w-full" disabled={status === 'submitting'}>
+        <Button
+          type="submit"
+          className="mt-2 w-full"
+          disabled={status === 'submitting' || endsBeforeStart(fields)}
+        >
           {status === 'submitting'
             ? t('common.saving')
             : status === 'saved'

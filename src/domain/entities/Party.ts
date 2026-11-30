@@ -92,6 +92,8 @@ export interface RsvpBodyInput {
 function normalizeDetails(input: EventDetailsInput): EventDetails {
   const title = input.title.trim()
   if (title.length < 1 || title.length > 100) throw new Error('Party: title must be 1..100 chars')
+  if (input.endsAt !== null && Date.parse(input.endsAt) < Date.parse(input.startsAt))
+    throw new Error('Party: end must not be before start')
   return {
     title,
     venueName: input.venueName?.trim() ?? '',
