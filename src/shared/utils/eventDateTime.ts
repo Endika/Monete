@@ -27,7 +27,7 @@ export function composeEventTimes(f: DateTimeFields): ComposedTimes {
 export function endsBeforeStart(f: DateTimeFields): boolean {
   if (!f.startDate) return false
   const { startsAt, endsAt } = composeEventTimes(f)
-  return endsAt !== null && endsAt < startsAt
+  return (endsAt ?? startsAt) < startsAt
 }
 
 function pad(n: number): string {
