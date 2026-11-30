@@ -73,13 +73,17 @@ export function PartyProvider({
 
   useEffect(() => {
     let cancelled = false
+    let latest = 0
     const handler = container.resolve<RefreshPartyHandler>('refreshParty')
 
     const doRefresh = async () => {
       const sentPin = readStoredPin(partyId)
+      const ticket = ++latest
+      // A read that a newer one has already overtaken would put stale data back on screen.
+      const superseded = () => cancelled || ticket !== latest
       try {
         const row = await handler.execute(partyId, sentPin)
-        if (cancelled) return
+        if (superseded()) return
         if (row && row.locked) {
           // The stored PIN just proved wrong: forget it so the next load — this device's
           // own or anyone else's — doesn't keep spending failed attempts against it.
@@ -103,7 +107,7 @@ export function PartyProvider({
         setRateLimited(false)
         setStatus(row ? 'ready' : 'deleted')
       } catch (e) {
-        if (cancelled) return
+        if (superseded()) return
         if (e instanceof RateLimitedError) {
           // Only a PIN-protected party's read can 429. Keep the stored PIN — it may well
           // be right, just throttled right now — and show the gate, not the offline screen.
