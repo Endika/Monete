@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next'
+import { formatEventDate } from '@/presentation/utils/formatEventStart'
 
 interface Entry {
   id: string
   title: string
   startsAt: string
+  allDay?: boolean
   locked?: boolean
 }
 
@@ -17,8 +19,6 @@ export function PartyList({ title, entries, onOpen }: PartyListProps) {
   const { t, i18n } = useTranslation()
 
   if (entries.length === 0) return null
-
-  const fmt = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' })
 
   return (
     <section className="w-full flex flex-col gap-3">
@@ -46,7 +46,7 @@ export function PartyList({ title, entries, onOpen }: PartyListProps) {
                       {e.title}
                     </span>
                     <span className="font-body text-cocoa/60 text-sm">
-                      {fmt.format(new Date(e.startsAt))}
+                      {formatEventDate(e, i18n.language, { dateStyle: 'medium' })}
                     </span>
                   </>
                 )}

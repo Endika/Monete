@@ -87,6 +87,7 @@ function GuestPageInner({ partyId }: GuestPageProps) {
         id: partyId,
         title: snapshot!.event.title,
         startsAt: snapshot!.event.startsAt,
+        allDay: snapshot!.event.allDay,
         rsvpId,
       })
       setClaimedRsvpId(rsvpId)
@@ -221,6 +222,7 @@ function GuestPageInner({ partyId }: GuestPageProps) {
                 id: partyId,
                 title: snapshot.event.title,
                 startsAt: snapshot.event.startsAt,
+                allDay: snapshot.event.allDay,
                 rsvpId,
               })
               setClaimedRsvpId(rsvpId)

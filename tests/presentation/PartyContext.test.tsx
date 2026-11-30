@@ -194,6 +194,7 @@ describe('PartyContext', () => {
       id: party.id,
       title: 'Leo 5',
       startsAt: '2026-06-20T17:00:00.000Z',
+      allDay: false,
       rsvpId: 'r1',
       locked: false,
     })

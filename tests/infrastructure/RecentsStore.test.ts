@@ -108,16 +108,27 @@ describe('RecentsStore', () => {
     s.blankLocked('j1')
     expect(s.getJoined('j1')!.locked).toBe(true)
 
-    s.refreshEntry('j1', { title: 'Joined party', startsAt: '2026-02-01T00:00:00.000Z' })
+    s.refreshEntry('j1', {
+      title: 'Joined party',
+      startsAt: '2026-02-01T00:00:00.000Z',
+      allDay: true,
+    })
 
     expect(s.listHosted()).toEqual([
-      { id: 'j1', title: 'Joined party', startsAt: '2026-02-01T00:00:00.000Z', locked: false },
+      {
+        id: 'j1',
+        title: 'Joined party',
+        startsAt: '2026-02-01T00:00:00.000Z',
+        allDay: true,
+        locked: false,
+      },
     ])
 
     expect(s.getJoined('j1')).toEqual({
       id: 'j1',
       title: 'Joined party',
       startsAt: '2026-02-01T00:00:00.000Z',
+      allDay: true,
       rsvpId: 'r1',
       locked: false,
     })
@@ -191,7 +202,7 @@ describe('RecentsStore', () => {
     storage.setItem('monete:joined', '[not valid json')
 
     const s = new RecentsStore(storage)
-    s.refreshEntry('j1', { title: 'Party', startsAt: '2026-01-01T00:00:00.000Z' })
+    s.refreshEntry('j1', { title: 'Party', startsAt: '2026-01-01T00:00:00.000Z', allDay: false })
 
     expect(storage.getItem('monete:joined')).toBe('[not valid json')
   })
