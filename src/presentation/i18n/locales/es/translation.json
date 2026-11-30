@@ -24,6 +24,7 @@
     "fromTime": "De",
     "toTime": "a",
     "endsAnotherDay": "¿Termina otro día?",
+    "endBeforeStart": "La fiesta no puede acabar antes de empezar.",
     "endDateLabel": "Fecha de fin"
   },
   "host": {

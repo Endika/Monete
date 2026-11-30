@@ -4,7 +4,7 @@ import { Input } from '@/presentation/components/common/Input'
 import { Button } from '@/presentation/components/common/Button'
 import { DateTimeFields } from '@/presentation/components/features/event/DateTimeFields'
 import { AddressAutocomplete } from '@/presentation/components/features/event/AddressAutocomplete'
-import { composeEventTimes, splitEventTimes } from '@/shared/utils/eventDateTime'
+import { composeEventTimes, endsBeforeStart, splitEventTimes } from '@/shared/utils/eventDateTime'
 import type { DateTimeFields as DateTimeFieldsType } from '@/shared/utils/eventDateTime'
 import { useSubmitting } from '@/presentation/hooks/useSubmitting'
 
@@ -98,7 +98,11 @@ export function PartyDetailsForm({ initial, onSave }: PartyDetailsFormProps) {
           rows={3}
         />
       </label>
-      <Button type="button" onClick={handleSave} disabled={status === 'submitting'}>
+      <Button
+        type="button"
+        onClick={handleSave}
+        disabled={status === 'submitting' || endsBeforeStart(fields)}
+      >
         {status === 'submitting'
           ? t('common.saving')
           : status === 'saved'

@@ -24,6 +24,7 @@
     "fromTime": "From",
     "toTime": "to",
     "endsAnotherDay": "Ends another day?",
+    "endBeforeStart": "The party can't end before it starts.",
     "endDateLabel": "End date"
   },
   "host": {

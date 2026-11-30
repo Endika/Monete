@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ErrorBanner } from '@/presentation/components/common/ErrorBanner'
+import { endsBeforeStart } from '@/shared/utils/eventDateTime'
 import type { DateTimeFields as DateTimeFieldsType } from '@/shared/utils/eventDateTime'
 
 interface DateTimeFieldsProps {
@@ -97,12 +99,15 @@ export function DateTimeFields({ value, onChange }: DateTimeFieldsProps) {
           </span>
           <input
             type="date"
+            min={value.startDate}
             value={value.endDate}
             onChange={(e) => handleEndDateChange(e.target.value)}
             className="w-full rounded-2xl border-2 border-cocoa/15 bg-white px-4 py-2.5 text-sm text-cocoa placeholder:text-cocoa/40 transition-all duration-150 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-raspberry/25"
           />
         </label>
       )}
+
+      <ErrorBanner message={endsBeforeStart(value) ? t('home.endBeforeStart') : null} />
     </div>
   )
 }

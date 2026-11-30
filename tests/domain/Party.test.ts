@@ -80,6 +80,16 @@ describe('Party details', () => {
   ])('rejects %s', (_, title) => {
     expect(() => Party.create({ ...details, title })).toThrow('Party: title must be 1..100 chars')
   })
+
+  it('rejects an end before the start, on create and on edit, and accepts one at the start', () => {
+    const early = { ...details, endsAt: '2026-06-20T16:59:59.000Z' }
+    expect(() => Party.create(early)).toThrow('Party: end must not be before start')
+    expect(() => Party.create(details).editDetails(early)).toThrow(
+      'Party: end must not be before start',
+    )
+    const atStart = Party.create({ ...details, endsAt: details.startsAt }).toSnapshot()
+    expect(atStart.event.endsAt).toBe(details.startsAt)
+  })
 })
 
 describe('Party.restore', () => {

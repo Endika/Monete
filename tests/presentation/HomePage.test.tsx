@@ -22,4 +22,16 @@ describe('HomePage', () => {
     await userEvent.click(screen.getByRole('button', { name: /create/i }))
     expect(onCreated).toHaveBeenCalledWith(expect.stringMatching(/^[a-z0-9]{7}$/))
   })
+
+  it('will not create a party that ends before it starts', async () => {
+    render(
+      <ContainerProvider container={buildContainer({ inMemory: true })}>
+        <HomePage onCreated={vi.fn()} />
+      </ContainerProvider>,
+    )
+    await userEvent.type(screen.getByLabelText(/date/i), '2026-06-20')
+    await userEvent.type(screen.getByLabelText(/^from/i), '17:00')
+    await userEvent.type(screen.getByLabelText(/^to/i), '16:00')
+    expect(screen.getByRole('button', { name: /create/i })).toBeDisabled()
+  })
 })
