@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.8](https://github.com/Endika/Monete/compare/v2.5.7...v2.5.8) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ui:** draw the mascot's two-point curves as quadratic ([64c0685](https://github.com/Endika/Monete/commit/64c0685d7bd6430fe473429331e0c5d199146f23))
+
 ## [2.5.7](https://github.com/Endika/Monete/compare/v2.5.6...v2.5.7) (2026-11-25)
 
 
