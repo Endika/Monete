@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.11](https://github.com/Endika/Monete/compare/v2.5.10...v2.5.11) (2026-11-30)
+
+
+### Bug Fixes
+
+* **party:** show an all-day party on the same day in every timezone ([8303cb0](https://github.com/Endika/Monete/commit/8303cb00f74d1c1cc412ff9e90f175b8eb348916))
+
 ## [2.5.10](https://github.com/Endika/Monete/compare/v2.5.9...v2.5.10) (2026-11-30)
 
 
