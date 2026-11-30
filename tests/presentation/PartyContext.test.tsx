@@ -8,8 +8,13 @@ import { Container } from '@/shared/di/Container'
 import { CreatePartyHandler } from '@/application/handlers/CreatePartyHandler'
 import { SetEditPinHandler } from '@/application/handlers/SetEditPinHandler'
 import { RefreshPartyHandler } from '@/application/handlers/RefreshPartyHandler'
-import { RateLimitedError, type IPartyRepository } from '@/domain/repositories/IPartyRepository'
+import {
+  RateLimitedError,
+  type IPartyRepository,
+  type ReadResult,
+} from '@/domain/repositories/IPartyRepository'
 import { RecentsStore } from '@/infrastructure/persistence/RecentsStore'
+import { Party } from '@/domain/entities/Party'
 
 function Probe() {
   const { snapshot, status, hasPin, rateLimited, refresh } = useParty()
@@ -248,5 +253,44 @@ describe('PartyContext', () => {
     expect(screen.getByText('locked:true')).toBeInTheDocument()
     // It may well be right, just throttled: keep it rather than forcing a re-entry.
     expect(window.localStorage.getItem('monete:pin:abc1234')).toBe('1234')
+  })
+
+  it('keeps the newest read when an older one lands after it', async () => {
+    const read = (title: string): ReadResult => ({
+      locked: false,
+      snapshot: Party.create({
+        title,
+        address: '',
+        startsAt: '2026-06-20T17:00:00.000Z',
+        endsAt: null,
+        requirements: '',
+      }).toSnapshot(),
+      version: 1,
+      hasPin: false,
+    })
+    const pending: ((r: ReadResult) => void)[] = []
+    const slow = {
+      findById: () => new Promise<ReadResult>((resolve) => pending.push(resolve)),
+    } as unknown as IPartyRepository
+    const container = new Container()
+    container.register('refreshParty', () => new RefreshPartyHandler(slow))
+
+    render(
+      <ContainerProvider container={container}>
+        <PartyProvider partyId="abc1234">
+          <Probe />
+        </PartyProvider>
+      </ContainerProvider>,
+    )
+    pending[0]!(read('First'))
+    await screen.findByText('First')
+
+    await userEvent.click(screen.getByRole('button', { name: 'refresh' }))
+    await userEvent.click(screen.getByRole('button', { name: 'refresh' }))
+    pending[2]!(read('Newest'))
+    await screen.findByText('Newest')
+    pending[1]!(read('Older'))
+    await new Promise((r) => setTimeout(r, 0))
+    expect(screen.getByText('Newest')).toBeInTheDocument()
   })
 })
