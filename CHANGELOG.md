@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.12](https://github.com/Endika/Monete/compare/v2.5.11...v2.5.12) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump glob override to 14 and cross-spawn to 7.1 ([703aae3](https://github.com/Endika/Monete/commit/703aae32bb1627fc36d0e8215736ef58e092f7e3))
+
 ## [2.5.11](https://github.com/Endika/Monete/compare/v2.5.10...v2.5.11) (2026-11-30)
 
 
