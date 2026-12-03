@@ -14,7 +14,7 @@ export interface UnlockedRead {
 }
 
 /** A PIN-protected party read without (or with a wrong) PIN: no data, no version, no fail counted. */
-export interface LockedRead {
+interface LockedRead {
   locked: true
   hasPin: true
 }

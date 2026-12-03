@@ -5,7 +5,7 @@ import { ErrorBanner } from '@/presentation/components/common/ErrorBanner'
 import { searchAddresses } from '@/infrastructure/geo/photonSearch'
 import { googleAutocomplete, googlePlaceDetails } from '@/infrastructure/geo/googlePlaces'
 
-export interface AddressAutocompleteValue {
+interface AddressAutocompleteValue {
   address: string
   lat: number | null
   lng: number | null

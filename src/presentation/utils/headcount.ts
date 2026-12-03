@@ -1,6 +1,6 @@
 import type { AnswerValue, PartySnapshot, Question, Rsvp } from '@/domain/entities/Party'
 
-export interface ChildRow {
+interface ChildRow {
   id: string
   name: string
   parentsLabel: string
