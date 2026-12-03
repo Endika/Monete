@@ -51,7 +51,7 @@ const EventDetailsSchema = z.object({
  * ⚠️ If you add/remove/rename a field here, bump SCHEMA_VERSION in ./schemaVersion.ts —
  * the server-side stale-client write guard relies on it.
  */
-export const PartySnapshotSchema = z.object({
+const PartySnapshotSchema = z.object({
   id: z.string(),
   event: EventDetailsSchema,
   questions: z.array(QuestionSchema).default([]),

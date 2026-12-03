@@ -14,7 +14,7 @@ export const QUESTION_KINDS = [
   'snack',
   'custom',
 ] as const
-export type QuestionKind = (typeof QUESTION_KINDS)[number]
+type QuestionKind = (typeof QUESTION_KINDS)[number]
 
 export interface Question {
   id: string
@@ -45,7 +45,7 @@ export interface Rsvp {
   createdAt: string
 }
 
-export interface EventDetails {
+interface EventDetails {
   title: string
   venueName: string
   address: string
