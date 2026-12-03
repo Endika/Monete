@@ -18,6 +18,17 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./tests/setup.ts'],
     exclude: [...configDefaults.exclude, '.stryker-tmp/**'],
-    coverage: { reporter: ['text', 'html'], exclude: ['**/*.d.ts', 'src/main.tsx'] },
+    coverage: {
+      include: ['src/**/*.{ts,tsx}'],
+      reporter: ['text', 'html'],
+      exclude: ['**/*.d.ts', 'src/main.tsx'],
+      thresholds: {
+        autoUpdate: (value: number) => Math.floor(value),
+        lines: 86,
+        branches: 83,
+        functions: 81,
+        statements: 86,
+      },
+    },
   },
 })
