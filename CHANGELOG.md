@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.13](https://github.com/Endika/Monete/compare/v2.5.12...v2.5.13) (2026-12-27)
+
+
+### Bug Fixes
+
+* let the keyboard close the dialogs and give them a name ([58d8265](https://github.com/Endika/Monete/commit/58d8265894ed1dfedad0539106bccf2b87f078c2))
+
 ## [2.5.12](https://github.com/Endika/Monete/compare/v2.5.11...v2.5.12) (2026-12-01)
 
 
