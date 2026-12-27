@@ -54,7 +54,6 @@
       "preset": "recommended",
       "style": {
         "noNonNullAssertion": "off",
-        "noDescendingSpecificity": "off",
         "useTemplate": "off",
         "useComponentExportOnlyModules": {
           "level": "error",
@@ -86,8 +85,6 @@
         "useReactCompiler": "error"
       },
       "a11y": {
-        "noStaticElementInteractions": "off",
-        "useKeyWithClickEvents": "off",
         "useSemanticElements": "off"
       },
       "complexity": {

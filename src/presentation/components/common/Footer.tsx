@@ -41,7 +41,7 @@ export function Footer() {
       </div>
 
       {showPrivacy && (
-        <Modal open onClose={() => setShowPrivacy(false)}>
+        <Modal label={t('privacy.title')} onClose={() => setShowPrivacy(false)}>
           <div className="flex flex-col gap-3">
             <h2 className="font-display text-lg font-bold text-cocoa">{t('privacy.title')}</h2>
             <p className="whitespace-pre-line text-sm leading-relaxed text-cocoa/70">
