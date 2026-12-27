@@ -103,4 +103,12 @@ describe('useInstallPrompt', () => {
 
     expect(result.current.isStandalone).toBe(expected)
   })
+
+  it('is not standalone in a browser without matchMedia', () => {
+    vi.stubGlobal('matchMedia', undefined)
+
+    const { result } = renderHook(() => useInstallPrompt())
+
+    expect(result.current.isStandalone).toBe(false)
+  })
 })
