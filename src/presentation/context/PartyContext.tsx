@@ -156,7 +156,7 @@ export function PartyProvider({
   )
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+// biome-ignore lint/style/useComponentExportOnlyModules: kept next to its provider
 export function useParty(): PartyState {
   const s = useContext(Ctx)
   if (!s) throw new Error('useParty must be used within PartyProvider')

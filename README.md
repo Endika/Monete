@@ -43,7 +43,7 @@
 
 ### Accepted limitations (by the no-signup design)
 
-- **A PIN-less party is fully open to link-holders.** Anyone with the link can edit it, and can set the *first* PIN themselves — so the no-signup model can't stop a malicious link-holder from locking a host out of a party the host left PIN-less. Set a PIN if that matters.
+- **A PIN-less party is fully open to link-holders.** Anyone with the link can edit it, and can set the _first_ PIN themselves — so the no-signup model can't stop a malicious link-holder from locking a host out of a party the host left PIN-less. Set a PIN if that matters.
 - **Online PIN guessing is not rate-limited.** The 4–6 digit PIN is verified server-side and the hash never ships, so offline cracking is gone — but a link-holder can still try PINs against the API without a lockout. The PIN raises the bar for a link-holder; it is not a strong secret. Keep the host link private regardless.
 
 ---
@@ -85,7 +85,7 @@ Or paste the files in `supabase/migrations/` (in order) directly into the Supaba
 | `npm run dev`        | Start the dev server                      |
 | `npm run build`      | Production build (`tsc -b && vite build`) |
 | `npm run test:run`   | Run tests once                            |
-| `npm run lint`       | ESLint (zero warnings)                    |
+| `npm run lint`       | Biome: lint, format and import order      |
 | `npm run type:check` | TypeScript type check                     |
 
 CI runs lint, typecheck, tests, and the production build on every PR.
