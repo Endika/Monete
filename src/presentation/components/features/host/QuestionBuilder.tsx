@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Question, QuestionType, QuestionScope } from '@/domain/entities/Party'
-import { Input } from '@/presentation/components/common/Input'
+import type { Question, QuestionScope, QuestionType } from '@/domain/entities/Party'
 import { Button } from '@/presentation/components/common/Button'
-import { STANDARD_QUESTIONS } from './standardQuestions'
+import { Input } from '@/presentation/components/common/Input'
 import { useSubmitting } from '@/presentation/hooks/useSubmitting'
 import { availablePresets, parseOptions } from '@/presentation/utils/questionForm'
+import { STANDARD_QUESTIONS } from './standardQuestions'
 
 interface QuestionBuilderProps {
   questions: Question[]

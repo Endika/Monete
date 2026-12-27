@@ -1,8 +1,8 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { RsvpForm } from '@/presentation/components/features/guest/RsvpForm'
+import { describe, expect, it, vi } from 'vitest'
 import { Party } from '@/domain/entities/Party'
+import { RsvpForm } from '@/presentation/components/features/guest/RsvpForm'
 import '@/presentation/i18n/config'
 
 function snap() {

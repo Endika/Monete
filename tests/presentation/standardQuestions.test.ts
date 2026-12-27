@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { STANDARD_QUESTIONS } from '@/presentation/components/features/host/standardQuestions'
 
 describe('standard question presets', () => {

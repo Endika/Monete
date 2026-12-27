@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { CreatePartyHandler } from '@/application/handlers/CreatePartyHandler'
 import { InMemoryPartyRepository } from '@/infrastructure/persistence/InMemoryPartyRepository'
 import { unlocked } from '../helpers/partyRead'

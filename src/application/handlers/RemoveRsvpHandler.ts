@@ -1,4 +1,4 @@
-import { RemoveRsvpSchema, type RemoveRsvpInput } from '@/application/dtos/RemoveRsvpDTO'
+import { type RemoveRsvpInput, RemoveRsvpSchema } from '@/application/dtos/RemoveRsvpDTO'
 import type { IPartyRepository } from '@/domain/repositories/IPartyRepository'
 
 export class RemoveRsvpHandler {

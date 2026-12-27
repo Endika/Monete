@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest'
-import { parsePartySnapshot } from '@/infrastructure/persistence/PartySnapshotSchema'
+import { describe, expect, it } from 'vitest'
 import { Party } from '@/domain/entities/Party'
+import { parsePartySnapshot } from '@/infrastructure/persistence/PartySnapshotSchema'
 
 describe('parsePartySnapshot', () => {
   it('round-trips a created party snapshot', () => {

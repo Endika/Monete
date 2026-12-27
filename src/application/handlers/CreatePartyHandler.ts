@@ -1,4 +1,4 @@
-import { CreatePartySchema, type CreatePartyInput } from '@/application/dtos/CreatePartyDTO'
+import { type CreatePartyInput, CreatePartySchema } from '@/application/dtos/CreatePartyDTO'
 import { Party, type PartySnapshot } from '@/domain/entities/Party'
 import type { IPartyRepository } from '@/domain/repositories/IPartyRepository'
 

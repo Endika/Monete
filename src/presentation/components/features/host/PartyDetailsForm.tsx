@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Input } from '@/presentation/components/common/Input'
 import { Button } from '@/presentation/components/common/Button'
-import { DateTimeFields } from '@/presentation/components/features/event/DateTimeFields'
+import { Input } from '@/presentation/components/common/Input'
 import { AddressAutocomplete } from '@/presentation/components/features/event/AddressAutocomplete'
-import { composeEventTimes, endsBeforeStart, splitEventTimes } from '@/shared/utils/eventDateTime'
-import type { DateTimeFields as DateTimeFieldsType } from '@/shared/utils/eventDateTime'
+import { DateTimeFields } from '@/presentation/components/features/event/DateTimeFields'
 import { useSubmitting } from '@/presentation/hooks/useSubmitting'
+import type { DateTimeFields as DateTimeFieldsType } from '@/shared/utils/eventDateTime'
+import { composeEventTimes, endsBeforeStart, splitEventTimes } from '@/shared/utils/eventDateTime'
 
 interface PartyDetailsFormProps {
   initial: {

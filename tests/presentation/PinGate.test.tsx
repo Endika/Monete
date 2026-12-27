@@ -1,13 +1,13 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+import type { CreatePartyHandler } from '@/application/handlers/CreatePartyHandler'
+import type { SetEditPinHandler } from '@/application/handlers/SetEditPinHandler'
 import { PinGate } from '@/presentation/components/features/security/PinGate'
 import { ContainerProvider } from '@/presentation/context/ContainerProvider'
 import { EditPinProvider } from '@/presentation/context/EditPinContext'
-import { buildContainer } from '@/shared/di/wiring'
-import { CreatePartyHandler } from '@/application/handlers/CreatePartyHandler'
-import { SetEditPinHandler } from '@/application/handlers/SetEditPinHandler'
 import type { Container } from '@/shared/di/Container'
+import { buildContainer } from '@/shared/di/wiring'
 import '@/presentation/i18n/config'
 
 async function setup(withPin: boolean): Promise<{ container: Container; id: string }> {

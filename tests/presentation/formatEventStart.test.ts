@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { formatEventDate, formatEventStart } from '@/presentation/utils/formatEventStart'
 import { composeEventTimes } from '@/shared/utils/eventDateTime'
 import { inZone, ZONES } from '../helpers/timezone'

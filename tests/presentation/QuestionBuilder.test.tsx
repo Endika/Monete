@@ -1,6 +1,6 @@
-import { describe, it, expect, vi } from 'vitest'
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 import { QuestionBuilder } from '@/presentation/components/features/host/QuestionBuilder'
 import '@/presentation/i18n/config'
 

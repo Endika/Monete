@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
-import { ContainerProvider } from '@/presentation/context/ContainerProvider'
-import { PartyProvider } from '@/presentation/context/PartyContext'
+import { AppHeader } from '@/presentation/components/common/AppHeader'
+import { Footer } from '@/presentation/components/common/Footer'
+import { PartyGate } from '@/presentation/components/common/PartyGate'
+import { GuestPage } from '@/presentation/components/features/guest/GuestPage'
 import { HomePage } from '@/presentation/components/features/home/HomePage'
 import { HostDashboard } from '@/presentation/components/features/host/HostDashboard'
-import { GuestPage } from '@/presentation/components/features/guest/GuestPage'
-import { PartyGate } from '@/presentation/components/common/PartyGate'
-import { Footer } from '@/presentation/components/common/Footer'
-import { AppHeader } from '@/presentation/components/common/AppHeader'
+import { InstallPrompt } from '@/presentation/components/features/pwa/InstallPrompt'
 import { OfflineBanner } from '@/presentation/components/features/pwa/OfflineBanner'
 import { UpdateBanner } from '@/presentation/components/features/pwa/UpdateBanner'
-import { InstallPrompt } from '@/presentation/components/features/pwa/InstallPrompt'
+import { ContainerProvider } from '@/presentation/context/ContainerProvider'
+import { PartyProvider } from '@/presentation/context/PartyContext'
 
 interface Route {
   partyId: string | null

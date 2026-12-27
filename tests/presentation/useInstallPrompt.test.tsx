@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
-import { renderHook, act } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useInstallPrompt } from '@/presentation/hooks/useInstallPrompt'
 
 function fireInstallPrompt(userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>) {

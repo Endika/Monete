@@ -1,12 +1,12 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { withOptimisticRetry } from '@/application/support/withOptimisticRetry'
+import { Party, type PartySnapshot } from '@/domain/entities/Party'
 import {
   type IPartyRepository,
   type ReadResult,
   VersionConflictError,
   WrongPinError,
 } from '@/domain/repositories/IPartyRepository'
-import { Party, type PartySnapshot } from '@/domain/entities/Party'
 
 const snapshot = Party.create({
   title: 'Leo 5',

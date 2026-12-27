@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { SupabasePartyRepository } from '@/infrastructure/persistence/SupabasePartyRepository'
 
 // A stub that errors if append/update/remove_rsvp is ever called without a p_pin key at

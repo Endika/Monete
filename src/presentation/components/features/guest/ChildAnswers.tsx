@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import type { Question, AnswerValue, AnswerMap } from '@/domain/entities/Party'
+import type { AnswerMap, AnswerValue, Question } from '@/domain/entities/Party'
 import { Input } from '@/presentation/components/common/Input'
 import { QuestionInput } from './QuestionInput'
 

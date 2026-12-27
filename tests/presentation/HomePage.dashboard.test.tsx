@@ -1,9 +1,9 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { RecentsStore } from '@/infrastructure/persistence/RecentsStore'
 import { HomePage } from '@/presentation/components/features/home/HomePage'
 import { ContainerProvider } from '@/presentation/context/ContainerProvider'
 import { buildContainer } from '@/shared/di/wiring'
-import { RecentsStore } from '@/infrastructure/persistence/RecentsStore'
 import '@/presentation/i18n/config'
 
 function memStorage(): Storage {

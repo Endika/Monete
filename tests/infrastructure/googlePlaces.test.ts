@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
-import { googleAutocomplete, googlePlaceDetails } from '@/infrastructure/geo/googlePlaces'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { GeoLookupError } from '@/infrastructure/geo/GeoLookupError'
+import { googleAutocomplete, googlePlaceDetails } from '@/infrastructure/geo/googlePlaces'
 
 afterEach(() => vi.unstubAllGlobals())
 

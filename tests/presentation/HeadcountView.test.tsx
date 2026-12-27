@@ -1,8 +1,8 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { HeadcountView } from '@/presentation/components/features/host/HeadcountView'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Party } from '@/domain/entities/Party'
+import { HeadcountView } from '@/presentation/components/features/host/HeadcountView'
 import '@/presentation/i18n/config'
 
 function snapshot() {

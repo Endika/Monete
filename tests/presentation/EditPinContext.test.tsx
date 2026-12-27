@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { EditPinProvider, useEditPin } from '@/presentation/context/EditPinContext'
 
 function Probe() {

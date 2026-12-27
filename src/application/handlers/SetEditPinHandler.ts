@@ -1,4 +1,4 @@
-import { SetEditPinSchema, type SetEditPinInput } from '@/application/dtos/SetEditPinDTO'
+import { type SetEditPinInput, SetEditPinSchema } from '@/application/dtos/SetEditPinDTO'
 import type { IPartyRepository } from '@/domain/repositories/IPartyRepository'
 
 export class SetEditPinHandler {

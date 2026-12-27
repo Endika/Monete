@@ -1,4 +1,4 @@
-import type { Question, AnswerValue } from '@/domain/entities/Party'
+import type { AnswerValue, Question } from '@/domain/entities/Party'
 
 interface QuestionInputProps {
   question: Question

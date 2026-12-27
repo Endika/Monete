@@ -1,6 +1,6 @@
-import { describe, it, expect, vi } from 'vitest'
-import { searchAddresses } from '@/infrastructure/geo/photonSearch'
+import { describe, expect, it, vi } from 'vitest'
 import { GeoLookupError } from '@/infrastructure/geo/GeoLookupError'
+import { searchAddresses } from '@/infrastructure/geo/photonSearch'
 
 const photonResponse = {
   features: [

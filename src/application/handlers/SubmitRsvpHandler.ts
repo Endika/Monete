@@ -1,4 +1,4 @@
-import { SubmitRsvpSchema, type SubmitRsvpInput } from '@/application/dtos/SubmitRsvpDTO'
+import { type SubmitRsvpInput, SubmitRsvpSchema } from '@/application/dtos/SubmitRsvpDTO'
 import { Party } from '@/domain/entities/Party'
 import { type IPartyRepository, WrongPinError } from '@/domain/repositories/IPartyRepository'
 

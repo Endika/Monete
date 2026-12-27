@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { PartySnapshot } from '@/domain/entities/Party'
-import { computeHeadcount } from '@/presentation/utils/headcount'
-import { formatAnswer } from '@/presentation/utils/formatAnswer'
 import { Button } from '@/presentation/components/common/Button'
 import { VenueSummaryModal } from '@/presentation/components/features/host/VenueSummaryModal'
+import { formatAnswer } from '@/presentation/utils/formatAnswer'
+import { computeHeadcount } from '@/presentation/utils/headcount'
 
 interface HeadcountViewProps {
   snapshot: PartySnapshot

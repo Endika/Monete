@@ -1,6 +1,6 @@
-import { createContext, useContext, useMemo, type ReactNode } from 'react'
-import { buildContainer } from '@/shared/di/wiring'
+import { createContext, type ReactNode, useContext, useMemo } from 'react'
 import type { Container } from '@/shared/di/Container'
+import { buildContainer } from '@/shared/di/wiring'
 
 const Ctx = createContext<Container | null>(null)
 

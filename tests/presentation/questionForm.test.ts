@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest'
-import { availablePresets, parseOptions } from '@/presentation/utils/questionForm'
+import { describe, expect, it } from 'vitest'
 import type { Question } from '@/domain/entities/Party'
+import { availablePresets, parseOptions } from '@/presentation/utils/questionForm'
 
 describe('availablePresets', () => {
   it('drops the presets whose kind the party already asks', () => {

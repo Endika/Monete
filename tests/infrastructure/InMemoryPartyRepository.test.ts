@@ -1,7 +1,7 @@
-import { describe, it, expect } from 'vitest'
-import { InMemoryPartyRepository } from '@/infrastructure/persistence/InMemoryPartyRepository'
-import { VersionConflictError } from '@/domain/repositories/IPartyRepository'
+import { describe, expect, it } from 'vitest'
 import { Party } from '@/domain/entities/Party'
+import { VersionConflictError } from '@/domain/repositories/IPartyRepository'
+import { InMemoryPartyRepository } from '@/infrastructure/persistence/InMemoryPartyRepository'
 import { unlocked } from '../helpers/partyRead'
 
 function snap() {

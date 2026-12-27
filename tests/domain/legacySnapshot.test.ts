@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { parsePartySnapshot } from '@/infrastructure/persistence/PartySnapshotSchema'
 
 describe('a stored snapshot from before allDay, coordinates and child flags', () => {

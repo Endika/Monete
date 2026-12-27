@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest'
-import { computeHeadcount } from '@/presentation/utils/headcount'
+import { describe, expect, it } from 'vitest'
 import { Party } from '@/domain/entities/Party'
+import { computeHeadcount } from '@/presentation/utils/headcount'
 
 const ask = (
   kind: 'adultsCount' | 'snack' | 'allergies' | 'custom',

@@ -1,6 +1,6 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 import { DateTimeFields } from '@/presentation/components/features/event/DateTimeFields'
 import '@/presentation/i18n/config'
 

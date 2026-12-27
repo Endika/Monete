@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Input } from '@/presentation/components/common/Input'
-import { ErrorBanner } from '@/presentation/components/common/ErrorBanner'
-import { searchAddresses } from '@/infrastructure/geo/photonSearch'
 import { googleAutocomplete, googlePlaceDetails } from '@/infrastructure/geo/googlePlaces'
+import { searchAddresses } from '@/infrastructure/geo/photonSearch'
+import { ErrorBanner } from '@/presentation/components/common/ErrorBanner'
+import { Input } from '@/presentation/components/common/Input'
 
 interface AddressAutocompleteValue {
   address: string

@@ -1,8 +1,8 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { AddressAutocomplete } from '@/presentation/components/features/event/AddressAutocomplete'
+import { describe, expect, it, vi } from 'vitest'
 import * as photon from '@/infrastructure/geo/photonSearch'
+import { AddressAutocomplete } from '@/presentation/components/features/event/AddressAutocomplete'
 import '@/presentation/i18n/config'
 
 describe('AddressAutocomplete', () => {
