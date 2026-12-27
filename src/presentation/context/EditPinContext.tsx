@@ -10,7 +10,7 @@ const KEY_PREFIX = 'monete:pin:'
 const memoryFallback = new Map<string, string>()
 
 /** Read the PIN remembered for this party on this device, if any. */
-// eslint-disable-next-line react-refresh/only-export-components
+// biome-ignore lint/style/useComponentExportOnlyModules: kept next to its provider
 export function readStoredPin(partyId: string): string | null {
   try {
     const stored = window.localStorage.getItem(KEY_PREFIX + partyId)
@@ -33,7 +33,7 @@ function writeStoredPin(partyId: string, pin: string | null): void {
 }
 
 /** Party deletion, or removing a party from recents, forgets its remembered PIN too. */
-// eslint-disable-next-line react-refresh/only-export-components
+// biome-ignore lint/style/useComponentExportOnlyModules: kept next to its provider
 export function clearStoredPin(partyId: string): void {
   writeStoredPin(partyId, null)
 }
@@ -64,7 +64,7 @@ export function EditPinProvider({ partyId, children }: { partyId: string; childr
   return <Ctx.Provider value={{ pin: held.pin, setPin }}>{children}</Ctx.Provider>
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+// biome-ignore lint/style/useComponentExportOnlyModules: kept next to its provider
 export function useEditPin(): EditPinState {
   const s = useContext(Ctx)
   if (!s) throw new Error('useEditPin must be used within EditPinProvider')

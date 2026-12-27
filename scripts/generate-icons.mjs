@@ -539,7 +539,11 @@ for (const out of outputs) {
 }
 
 const favBuffers = await Promise.all(
-  [16, 32, 48].map((sz) => sharp(Buffer.from(monkeySvg({ size: sz }))).png().toBuffer()),
+  [16, 32, 48].map((sz) =>
+    sharp(Buffer.from(monkeySvg({ size: sz })))
+      .png()
+      .toBuffer(),
+  ),
 )
 
 function buildIco(pngs, sizes) {
