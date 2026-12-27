@@ -57,18 +57,20 @@ function GoneNotice({ onHome }: { onHome: () => void }) {
           {t('gone.keep')}
         </Button>
       </Notice>
-      <Modal open={confirming} onClose={() => setConfirming(false)}>
-        <h2 className="font-display text-lg font-bold text-cocoa">{t('gone.confirmTitle')}</h2>
-        <p className="mt-2 font-body text-sm text-cocoa/70">{t('gone.confirmBody')}</p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          <Button type="button" onClick={handleForget}>
-            {t('gone.forget')}
-          </Button>
-          <Button type="button" variant="ghost" onClick={() => setConfirming(false)}>
-            {t('common.cancel')}
-          </Button>
-        </div>
-      </Modal>
+      {confirming && (
+        <Modal label={t('gone.confirmTitle')} onClose={() => setConfirming(false)}>
+          <h2 className="font-display text-lg font-bold text-cocoa">{t('gone.confirmTitle')}</h2>
+          <p className="mt-2 font-body text-sm text-cocoa/70">{t('gone.confirmBody')}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Button type="button" onClick={handleForget}>
+              {t('gone.forget')}
+            </Button>
+            <Button type="button" variant="ghost" onClick={() => setConfirming(false)}>
+              {t('common.cancel')}
+            </Button>
+          </div>
+        </Modal>
+      )}
     </>
   )
 }

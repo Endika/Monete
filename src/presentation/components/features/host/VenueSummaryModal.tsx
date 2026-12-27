@@ -42,7 +42,7 @@ export function VenueSummaryModal({ snapshot, onClose }: VenueSummaryModalProps)
   }
 
   return (
-    <Modal open onClose={onClose}>
+    <Modal label={t('host.shareVenue')} onClose={onClose}>
       <div className="flex flex-col gap-4">
         <h2 className="font-display text-lg font-bold text-cocoa">{t('host.shareVenue')}</h2>
         <textarea

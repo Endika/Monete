@@ -301,7 +301,10 @@ function HostDashboardInner({ partyId, recents }: HostDashboardProps) {
 
       {/* Add / edit RSVP modal */}
       {formState && (
-        <Modal open onClose={() => setFormState(null)}>
+        <Modal
+          label={formState.mode === 'edit' ? t('host.editResponse') : t('host.addGuest')}
+          onClose={() => setFormState(null)}
+        >
           <RsvpForm
             key={formState.mode === 'edit' ? formState.rsvpId : 'add'}
             snapshot={snapshot}
@@ -336,7 +339,7 @@ function HostDashboardInner({ partyId, recents }: HostDashboardProps) {
       </SectionCard>
 
       {confirmDelete && (
-        <Modal open onClose={() => setConfirmDelete(false)}>
+        <Modal label={t('host.deleteParty')} onClose={() => setConfirmDelete(false)}>
           <div className="flex flex-col gap-4">
             <h2 className="font-display text-lg font-bold text-cocoa">{t('host.deleteParty')}</h2>
             <p className="text-sm text-cocoa/70">{t('host.deletePartyConfirm')}</p>
