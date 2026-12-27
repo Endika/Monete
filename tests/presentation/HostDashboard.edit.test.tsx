@@ -1,12 +1,12 @@
-import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { beforeEach, describe, expect, it } from 'vitest'
+import type { CreatePartyHandler } from '@/application/handlers/CreatePartyHandler'
+import { RecentsStore } from '@/infrastructure/persistence/RecentsStore'
+import { HostDashboard } from '@/presentation/components/features/host/HostDashboard'
 import { ContainerProvider } from '@/presentation/context/ContainerProvider'
 import { PartyProvider } from '@/presentation/context/PartyContext'
-import { HostDashboard } from '@/presentation/components/features/host/HostDashboard'
 import { buildContainer } from '@/shared/di/wiring'
-import { RecentsStore } from '@/infrastructure/persistence/RecentsStore'
-import type { CreatePartyHandler } from '@/application/handlers/CreatePartyHandler'
 import '@/presentation/i18n/config'
 
 function memStorage(): Storage {

@@ -1,8 +1,8 @@
-import { describe, it, expect } from 'vitest'
-import { EventFieldsSchema, PinField, RsvpBodySchema } from '@/application/dtos/shapes'
-import { UpsertQuestionSchema } from '@/application/dtos/UpsertQuestionDTO'
+import { describe, expect, it } from 'vitest'
 import { RemoveQuestionSchema } from '@/application/dtos/RemoveQuestionDTO'
 import { RemoveRsvpSchema } from '@/application/dtos/RemoveRsvpDTO'
+import { EventFieldsSchema, PinField, RsvpBodySchema } from '@/application/dtos/shapes'
+import { UpsertQuestionSchema } from '@/application/dtos/UpsertQuestionDTO'
 
 describe('EventFieldsSchema', () => {
   it('trims the text fields and fills in the ones left out', () => {

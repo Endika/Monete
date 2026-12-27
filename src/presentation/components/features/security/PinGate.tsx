@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { VerifyPinHandler } from '@/application/handlers/VerifyPinHandler'
+import { Button } from '@/presentation/components/common/Button'
+import { ErrorBanner } from '@/presentation/components/common/ErrorBanner'
+import { Input } from '@/presentation/components/common/Input'
 import { useContainer } from '@/presentation/context/ContainerProvider'
 import { useEditPin } from '@/presentation/context/EditPinContext'
-import type { VerifyPinHandler } from '@/application/handlers/VerifyPinHandler'
-import { Input } from '@/presentation/components/common/Input'
-import { Button } from '@/presentation/components/common/Button'
 import { errorCode } from '@/presentation/utils/writeError'
-import { ErrorBanner } from '@/presentation/components/common/ErrorBanner'
 
 interface PinGateProps {
   partyId: string

@@ -1,11 +1,11 @@
-import { describe, it, expect } from 'vitest'
-import { inZone, ZONES } from '../helpers/timezone'
+import { describe, expect, it } from 'vitest'
 import {
-  buildIcs,
   buildGoogleCalendarUrl,
+  buildIcs,
   toCalendarStamp,
 } from '@/presentation/utils/calendarLink'
 import { whatsAppShareUrl } from '@/presentation/utils/shareWhatsApp'
+import { inZone, ZONES } from '../helpers/timezone'
 
 const event = {
   title: 'Leo turns 5',

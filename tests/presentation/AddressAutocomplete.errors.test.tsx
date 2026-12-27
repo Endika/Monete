@@ -1,10 +1,10 @@
-import { afterEach, describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { AddressAutocomplete } from '@/presentation/components/features/event/AddressAutocomplete'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { GeoLookupError } from '@/infrastructure/geo/GeoLookupError'
 import * as gp from '@/infrastructure/geo/googlePlaces'
 import * as photon from '@/infrastructure/geo/photonSearch'
-import { GeoLookupError } from '@/infrastructure/geo/GeoLookupError'
+import { AddressAutocomplete } from '@/presentation/components/features/event/AddressAutocomplete'
 import '@/presentation/i18n/config'
 
 afterEach(() => vi.unstubAllEnvs())

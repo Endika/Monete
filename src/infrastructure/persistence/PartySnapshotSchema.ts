@@ -1,9 +1,9 @@
 import { z } from 'zod'
 import {
+  type PartySnapshot,
   QUESTION_KINDS,
   QUESTION_SCOPES,
   QUESTION_TYPES,
-  type PartySnapshot,
 } from '@/domain/entities/Party'
 
 const AnswerValueSchema = z.union([z.string(), z.number(), z.null()])

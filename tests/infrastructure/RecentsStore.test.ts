@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { RecentsStore } from '@/infrastructure/persistence/RecentsStore'
 
 function memStorage(): Storage {

@@ -1,6 +1,6 @@
-import sharp from 'sharp'
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import sharp from 'sharp'
 
 const OUT = resolve('public')
 mkdirSync(OUT, { recursive: true })

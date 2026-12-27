@@ -1,12 +1,12 @@
-import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { beforeEach, describe, expect, it } from 'vitest'
+import type { CreatePartyHandler } from '@/application/handlers/CreatePartyHandler'
+import type { SubmitRsvpHandler } from '@/application/handlers/SubmitRsvpHandler'
+import { GuestPage } from '@/presentation/components/features/guest/GuestPage'
 import { ContainerProvider } from '@/presentation/context/ContainerProvider'
 import { PartyProvider } from '@/presentation/context/PartyContext'
-import { GuestPage } from '@/presentation/components/features/guest/GuestPage'
 import { buildContainer } from '@/shared/di/wiring'
-import { CreatePartyHandler } from '@/application/handlers/CreatePartyHandler'
-import { SubmitRsvpHandler } from '@/application/handlers/SubmitRsvpHandler'
 import '@/presentation/i18n/config'
 
 describe('GuestPage claim-family', () => {

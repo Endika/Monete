@@ -1,7 +1,7 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { ParticipantList } from '@/presentation/components/features/guest/ParticipantList'
+import { describe, expect, it, vi } from 'vitest'
 import { Party } from '@/domain/entities/Party'
+import { ParticipantList } from '@/presentation/components/features/guest/ParticipantList'
 import '@/presentation/i18n/config'
 
 function snapTwo() {

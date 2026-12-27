@@ -1,8 +1,8 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { ContainerProvider } from '@/presentation/context/ContainerProvider'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { HomePage } from '@/presentation/components/features/home/HomePage'
+import { ContainerProvider } from '@/presentation/context/ContainerProvider'
 import { buildContainer } from '@/shared/di/wiring'
 import '@/presentation/i18n/config'
 

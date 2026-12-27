@@ -1,10 +1,10 @@
 import {
-  UpsertQuestionSchema,
   type UpsertQuestionInput,
+  UpsertQuestionSchema,
 } from '@/application/dtos/UpsertQuestionDTO'
+import { withOptimisticRetry } from '@/application/support/withOptimisticRetry'
 import { Party } from '@/domain/entities/Party'
 import type { IPartyRepository } from '@/domain/repositories/IPartyRepository'
-import { withOptimisticRetry } from '@/application/support/withOptimisticRetry'
 
 export class UpsertQuestionHandler {
   constructor(private readonly repo: IPartyRepository) {}

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { Party, type PartySnapshot, type Question } from '@/domain/entities/Party'
 
 const NOW = '2026-05-30T00:00:00.000Z'

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ErrorBanner } from '@/presentation/components/common/ErrorBanner'
-import { endsBeforeStart } from '@/shared/utils/eventDateTime'
 import type { DateTimeFields as DateTimeFieldsType } from '@/shared/utils/eventDateTime'
+import { endsBeforeStart } from '@/shared/utils/eventDateTime'
 
 interface DateTimeFieldsProps {
   value: DateTimeFieldsType

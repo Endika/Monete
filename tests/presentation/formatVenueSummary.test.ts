@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { formatVenueSummary } from '@/presentation/utils/formatVenueSummary'
 import type { Headcount } from '@/presentation/utils/headcount'
 

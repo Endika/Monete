@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { uuidv7 } from 'uuidv7'
-import type { PartySnapshot, AnswerMap } from '@/domain/entities/Party'
-import { Input } from '@/presentation/components/common/Input'
+import type { AnswerMap, PartySnapshot } from '@/domain/entities/Party'
 import { Button } from '@/presentation/components/common/Button'
+import { Input } from '@/presentation/components/common/Input'
+import { useSubmitting } from '@/presentation/hooks/useSubmitting'
 import { ChildAnswers } from './ChildAnswers'
 import { QuestionInput } from './QuestionInput'
-import { useSubmitting } from '@/presentation/hooks/useSubmitting'
 
 export interface RsvpInput {
   parentsLabel: string

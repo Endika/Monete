@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { PartySnapshot } from '@/domain/entities/Party'
-import { computeHeadcount } from '@/presentation/utils/headcount'
-import { formatVenueSummary } from '@/presentation/utils/formatVenueSummary'
-import { whatsAppShareUrl } from '@/presentation/utils/shareWhatsApp'
+import { Button } from '@/presentation/components/common/Button'
 import { Modal } from '@/presentation/components/common/Modal'
 import { formatEventStart } from '@/presentation/utils/formatEventStart'
-import { Button } from '@/presentation/components/common/Button'
+import { formatVenueSummary } from '@/presentation/utils/formatVenueSummary'
+import { computeHeadcount } from '@/presentation/utils/headcount'
+import { whatsAppShareUrl } from '@/presentation/utils/shareWhatsApp'
 
 interface VenueSummaryModalProps {
   snapshot: PartySnapshot

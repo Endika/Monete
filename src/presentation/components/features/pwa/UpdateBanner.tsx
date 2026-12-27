@@ -1,6 +1,6 @@
+import { useRegisterSW } from 'virtual:pwa-register/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useRegisterSW } from 'virtual:pwa-register/react'
 import { Button } from '@/presentation/components/common/Button'
 
 const UPDATE_CHECK_INTERVAL_MS = 60_000

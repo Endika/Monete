@@ -1,10 +1,10 @@
 import {
-  EditPartyDetailsSchema,
   type EditPartyDetailsInput,
+  EditPartyDetailsSchema,
 } from '@/application/dtos/EditPartyDetailsDTO'
+import { withOptimisticRetry } from '@/application/support/withOptimisticRetry'
 import { Party } from '@/domain/entities/Party'
 import type { IPartyRepository } from '@/domain/repositories/IPartyRepository'
-import { withOptimisticRetry } from '@/application/support/withOptimisticRetry'
 
 export class EditPartyDetailsHandler {
   constructor(private readonly repo: IPartyRepository) {}

@@ -1,4 +1,4 @@
-import { UpdateRsvpSchema, type UpdateRsvpInput } from '@/application/dtos/UpdateRsvpDTO'
+import { type UpdateRsvpInput, UpdateRsvpSchema } from '@/application/dtos/UpdateRsvpDTO'
 import { Party } from '@/domain/entities/Party'
 import { type IPartyRepository, WrongPinError } from '@/domain/repositories/IPartyRepository'
 

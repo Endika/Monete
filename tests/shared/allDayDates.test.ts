@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest'
-import { inZone, ZONES } from '../helpers/timezone'
+import { describe, expect, it } from 'vitest'
 import { allDayDate, composeEventTimes, splitEventTimes } from '@/shared/utils/eventDateTime'
+import { inZone, ZONES } from '../helpers/timezone'
 
 describe('all-day dates across timezones', () => {
   const fields = { startDate: '2026-06-20', startTime: '', endDate: '2026-06-22', endTime: '' }

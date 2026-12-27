@@ -1,8 +1,8 @@
 import type { PartySnapshot } from '@/domain/entities/Party'
 import {
   type IPartyRepository,
-  type UnlockedRead,
   type SaveResult,
+  type UnlockedRead,
   VersionConflictError,
   WrongPinError,
 } from '@/domain/repositories/IPartyRepository'

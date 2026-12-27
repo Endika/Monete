@@ -1,9 +1,9 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
+import ca from '@/presentation/i18n/locales/ca/translation.json'
 import en from '@/presentation/i18n/locales/en/translation.json'
 import es from '@/presentation/i18n/locales/es/translation.json'
-import gl from '@/presentation/i18n/locales/gl/translation.json'
 import eu from '@/presentation/i18n/locales/eu/translation.json'
-import ca from '@/presentation/i18n/locales/ca/translation.json'
+import gl from '@/presentation/i18n/locales/gl/translation.json'
 import va from '@/presentation/i18n/locales/va/translation.json'
 
 const keys = (o: object, p = ''): string[] =>
