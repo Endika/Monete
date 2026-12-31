@@ -54,7 +54,7 @@
   "overrides": {
     "browserslist": "^4.28.7",
     "workbox-build": {
-      "glob": "^14.0.6"
+      "glob": "^15.0.14"
     }
   }
 }
