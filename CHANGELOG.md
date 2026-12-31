@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.14](https://github.com/Endika/Monete/compare/v2.5.13...v2.5.14) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump dev dependencies to clear security advisories ([692f2e4](https://github.com/Endika/Monete/commit/692f2e4811247a9714e09ee43fe072ea998a9c14))
+
 ## [2.5.13](https://github.com/Endika/Monete/compare/v2.5.12...v2.5.13) (2026-12-27)
 
 
